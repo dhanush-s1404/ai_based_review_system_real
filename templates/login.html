@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Code Review | Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      background: linear-gradient(120deg, #1d2671, #c33764);
+      overflow: hidden;
+    }
+
+    /* LEFT INFO PANEL */
+    .left {
+      flex: 1;
+      color: white;
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .left p {
+      font-size: 18px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* LOGIN CARD */
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-card {
+      width: 360px;
+      padding: 40px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      color: white;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-card h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* INPUT GROUP */
+    .input-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.7);
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:valid + label {
+      top: -8px;
+      font-size: 12px;
+      color: #ffd6e8;
+    }
+
+    /* PASSWORD TOGGLE */
+    .toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* BUTTON */
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .register-link a {
+      color: #ffd6e8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      .left {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LEFT SECTION: App description -->
+  <div class="left">
+    <h1>AI Code Review</h1>
+    <p>
+      Analyze code across multiple programming languages.<br>
+      Detect syntax, logic, and security issues.<br>
+      Get intelligent suggestions instantly.
+    </p>
+  </div>
+
+  <!-- RIGHT SECTION: Login card -->
+  <div class="right">
+    <div class="login-card">
+      <h2>Welcome Back 👋</h2>
+
+      <!-- After successful login,
+           Flask will redirect user to submit.html -->
+      <form method="post">
+        <form method="post" action="/">
+        <div class="input-group">
+          <input type="text" name="username" required>
+          <label>Username</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="password" id="password" required>
+          <label>Password</label>
+          <span class="toggle" onclick="togglePassword()">👁</span>
+        </div>
+
+        <button class="login-btn">Login</button>
+      </form>
+
+      <div class="register-link">
+        New here? <a href="/register">Create an account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+  </script>
+
+</body>
+</html>

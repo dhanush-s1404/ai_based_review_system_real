@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Code Review | Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      background: linear-gradient(120deg, #42275a, #734b6d);
+      overflow: hidden;
+    }
+
+    /* LEFT INFO PANEL */
+    .left {
+      flex: 1;
+      color: white;
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left h1 {
+      font-size: 46px;
+      margin-bottom: 20px;
+    }
+
+    .left p {
+      font-size: 18px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* RIGHT CARD */
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .register-card {
+      width: 380px;
+      padding: 40px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      color: white;
+      animation: slideUp 0.9s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .register-card h2 {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    /* INPUT GROUP */
+    .input-group {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.7);
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:valid + label {
+      top: -8px;
+      font-size: 12px;
+      color: #ffd6f5;
+    }
+
+    /* PASSWORD TOGGLE */
+    .toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* BUTTON */
+    .register-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 8px;
+    }
+
+    .register-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #ffd6f5;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* FLASH MESSAGES */
+    .flash {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .flash-error {
+      background: rgba(255, 80, 80, 0.25);
+      border: 1px solid rgba(255, 80, 80, 0.4);
+    }
+
+    .flash-success {
+      background: rgba(80, 255, 160, 0.25);
+      border: 1px solid rgba(80, 255, 160, 0.4);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      .left {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="left">
+    <h1>Join AI Code Review</h1>
+    <p>
+      Create your account to analyze code across<br>
+      multiple programming languages, detect<br>
+      errors, and get intelligent suggestions.
+    </p>
+  </div>
+
+  <div class="right">
+    <div class="register-card">
+      <h2>Create Account 🚀</h2>
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" autocomplete="off">
+        <div class="input-group">
+          <input type="text" name="username" required>
+          <label>Username</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="password" id="password" required>
+          <label>Password</label>
+          <span class="toggle" onclick="togglePwd('password')">👁</span>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="confirm_password" id="confirm" required>
+          <label>Confirm Password</label>
+          <span class="toggle" onclick="togglePwd('confirm')">👁</span>
+        </div>
+
+        <button class="register-btn">Register</button>
+      </form>
+
+      <div class="login-link">
+        Already have an account?
+        <a href="/">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePwd(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === "password" ? "text" : "password";
+    }
+  </script>
+
+</body>
+</html>

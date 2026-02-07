@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit Code | AI Review System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e3c72, #2a5298);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .wrapper {
+      width: 95%;
+      max-width: 1100px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+      animation: slideUp 0.8s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      opacity: 0.85;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    select, textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: none;
+      padding: 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    select {
+      background: white;
+      color: #333;
+      cursor: pointer;
+    }
+
+    textarea {
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 300px;
+      resize: vertical;
+      font-family: Consolas, monospace;
+      line-height: 1.6;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    textarea::placeholder {
+      color: #8b949e;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-submit {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+    }
+
+    .btn-logout {
+      background: linear-gradient(to right, #ff512f, #dd2476);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="header">
+    <h1>🧠 AI Code Review</h1>
+    <p>Submit your code and get instant intelligent feedback</p>
+  </div>
+
+<form method="POST" action="/submit">
+
+    <!-- LANGUAGE SELECT -->
+    <div class="form-group">
+      <label for="language">Programming Language</label>
+      <select id="language" name="language" required>
+        <option value="">-- Select Language --</option>
+        <option value="python">Python</option>
+        <option value="c">C</option>
+        <option value="cpp">C++</option>
+        <option value="java">Java</option>
+        <option value="javascript">JavaScript</option>
+        <option value="html">HTML</option>
+      </select>
+    </div>
+
+    <!-- CODE INPUT -->
+    <div class="form-group">
+      <label for="code">Paste Your Code</label>
+      <textarea id="code" name="code" placeholder="// Paste your source code here..." required></textarea>
+      <div class="hint">
+        💡 Tip: Proper formatting helps AI detect issues more accurately
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button type="submit" class="btn btn-submit">🚀 Analyze Code</button>
+      
+      <a href="/logout" class="btn btn-logout">Logout</a>
+    </div>
+
+  </form>
+
+</div>
+
+</body>
+</html>
